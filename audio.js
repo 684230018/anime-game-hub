@@ -17,9 +17,16 @@
 
     const currentPage = getCurrentPage();
 
+    // ตั้งค่าธีมสีประจำหน้าให้อัตโนมัติทันทีที่เปิดหน้า
+    document.addEventListener('DOMContentLoaded', function () {
+        document.body.setAttribute('data-page', currentPage);
+    });
+
     const pageThemes = {
         1: {
             name: 'HiAnime Pop',
+            bannerTitle: 'HIANIME STREAMING PORTAL',
+            bannerColors: ['#0284c7', '#4f46e5'],
             tempo: 260,
             wave: 'triangle',
             bass: [130.81, 146.83, 164.81, 130.81],
@@ -27,6 +34,8 @@
         },
         2: {
             name: 'Black Clover Heroic',
+            bannerTitle: 'BLACK CLOVER • MAGIC KNIGHTS',
+            bannerColors: ['#d97706', '#dc2626'],
             tempo: 235,
             wave: 'triangle',
             bass: [146.83, 174.61, 196.00, 146.83],
@@ -34,6 +43,8 @@
         },
         3: {
             name: 'Donghua Guzheng',
+            bannerTitle: 'TOP CHINESE ANIME • DONGHUA',
+            bannerColors: ['#9333ea', '#db2777'],
             tempo: 290,
             wave: 'sine',
             bass: [196.00, 146.83, 164.81, 196.00],
@@ -41,6 +52,8 @@
         },
         4: {
             name: 'Razer Cyber Synth',
+            bannerTitle: 'RAZER GOLD × PETIT PLANET',
+            bannerColors: ['#16a34a', '#065f46'],
             tempo: 215,
             wave: 'sine',
             bass: [164.81, 146.83, 130.81, 146.83],
@@ -48,6 +61,8 @@
         },
         5: {
             name: 'Kimetsu Traditional',
+            bannerTitle: 'KIMETSU NO YAIBA • DEMON SLAYER',
+            bannerColors: ['#e11d48', '#ea580c'],
             tempo: 280,
             wave: 'triangle',
             bass: [220.00, 174.61, 164.81, 220.00],
@@ -55,12 +70,43 @@
         },
         6: {
             name: 'Conan Mystery Jazz',
+            bannerTitle: 'DETECTIVE CONAN • THE MOVIE',
+            bannerColors: ['#2563eb', '#4338ca'],
             tempo: 265,
             wave: 'sine',
             bass: [130.81, 155.56, 174.61, 196.00],
             notes: [261.63, 311.13, 392.00, 466.16, 523.25, 466.16, 392.00, 311.13, 293.66, 349.23, 415.30, 493.88, 523.25, 0, 392.00, 0]
         }
     };
+
+    // ป้องกันกรอบรูปเสีย: หากยังไม่ได้อัปโหลดไฟล์รูป ให้แสดงแบนเนอร์กราฟิกสวยๆ แทน
+    function setupImageFallback() {
+        const heroImg = document.querySelector('.hero-img');
+        if (!heroImg) return;
+        heroImg.addEventListener('error', function () {
+            if (currentPage === 4) {
+                this.style.display = 'none';
+                return;
+            }
+            const theme = pageThemes[currentPage];
+            const fallback = document.createElement('div');
+            fallback.style.cssText = `
+                background: linear-gradient(120deg, ${theme.bannerColors[0]}, ${theme.bannerColors[1]});
+                border-radius: 16px;
+                padding: 46px 24px;
+                margin-bottom: 24px;
+                text-align: center;
+                color: #ffffff;
+                font-size: 1.55rem;
+                font-weight: 700;
+                letter-spacing: 1.5px;
+                box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+                border: 1px solid rgba(255,255,255,0.25);
+            `;
+            fallback.textContent = theme.bannerTitle;
+            this.replaceWith(fallback);
+        });
+    }
 
     function initAudio() {
         if (!audioCtx) {
@@ -150,16 +196,17 @@
                 bottom: 20px;
                 right: 20px;
                 z-index: 9999;
-                background: linear-gradient(135deg, #1e293b, #0f172a);
+                background: rgba(15, 23, 42, 0.92);
+                backdrop-filter: blur(10px);
                 color: #f8fafc;
-                border: 1px solid #38bdf8;
+                border: 1px solid var(--primary, #38bdf8);
                 border-radius: 50px;
                 padding: 10px 18px;
                 font-family: 'Prompt', sans-serif;
                 font-size: 0.86rem;
                 font-weight: 500;
                 cursor: pointer;
-                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
                 display: flex;
                 align-items: center;
                 gap: 8px;
@@ -168,12 +215,12 @@
             }
             #music-widget:hover {
                 transform: translateY(-2px);
-                background: #0284c7;
-                color: #ffffff;
+                background: var(--primary, #0284c7);
+                color: #0f172a;
+                font-weight: 600;
             }
             #music-widget.playing {
-                border-color: #22c55e;
-                box-shadow: 0 0 15px rgba(34, 197, 94, 0.35);
+                box-shadow: 0 0 18px var(--glow, rgba(56, 189, 248, 0.45));
             }
         `;
         document.head.appendChild(style);
@@ -208,10 +255,10 @@
             btn.innerHTML = `🔇 ปิดเสียงอยู่ (กดเพื่อเปิดเพลง)`;
         } else if (isPlaying) {
             btn.classList.add('playing');
-            btn.innerHTML = `🎵 หน้า ${currentPage}: ${themeName} (กดเพื่อปิด)`;
+            btn.innerHTML = `🎵 หน้า ${currentPage}: ${themeName}`;
         } else {
             btn.classList.remove('playing');
-            btn.innerHTML = `🔊 กดตรงไหนก็ได้เพื่อเริ่มเพลงหน้า ${currentPage}`;
+            btn.innerHTML = `🔊 กดเพื่อเริ่มเพลงหน้า ${currentPage}`;
         }
     }
 
@@ -232,6 +279,7 @@
     });
 
     window.addEventListener('DOMContentLoaded', function () {
+        setupImageFallback();
         createMusicWidget();
         if (!isMuted && localStorage.getItem('animehub_started') === 'true') {
             try {

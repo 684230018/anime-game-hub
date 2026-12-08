@@ -1,0 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Prompt', sans-serif;
+}
+
+body {
+    background-color: #0b1120;
+    color: #e2e8f0;
+    line-height: 1.7;
+}
+
+header {
+    background-color: #111827;
+    border-bottom: 2px solid #1e293b;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.nav-container {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #38bdf8;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+.logo span {
+    color: #f59e0b;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #cbd5e1;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+    background-color: #1e293b;
+}
+
+nav ul li a:hover {
+    background-color: #0284c7;
+    color: #ffffff;
+}
+
+nav ul li a.active {
+    background-color: #38bdf8;
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero.razer-theme {
+    background: linear-gradient(135deg, #064e3b 0%, #090d16 100%);
+    border-color: #10b981;
+}
+
+.hero-img {
+    width: 100%;
+    max-height: 440px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    border: 1px solid #334155;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    display: block;
+}
+
+.razer-promo-banner {
+    background: linear-gradient(90deg, #052e16 0%, #14532d 50%, #065f46 100%);
+    border: 1px solid #22c55e;
+    border-radius: 12px;
+    padding: 32px 24px;
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+.razer-promo-banner h2 {
+    color: #4ade80;
+    font-size: 1.7rem;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.razer-promo-banner p {
+    color: #dcfce7;
+    font-size: 0.98rem;
+}
+
+.badge {
+    display: inline-block;
+    background-color: #38bdf8;
+    color: #0f172a;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.badge.green {
+    background-color: #22c55e;
+    color: #052e16;
+}
+
+.badge.orange {
+    background-color: #f59e0b;
+    color: #1c1917;
+}
+
+.hero h1 {
+    font-size: 1.85rem;
+    color: #ffffff;
+    margin-bottom: 12px;
+    line-height: 1.35;
+}
+
+.hero p {
+    color: #94a3b8;
+    font-size: 1rem;
+}
+
+.content-box {
+    background-color: #111827;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 24px;
+}
+
+.content-box h2 {
+    font-size: 1.35rem;
+    color: #38bdf8;
+    margin-bottom: 14px;
+    border-left: 4px solid #38bdf8;
+    padding-left: 12px;
+}
+
+.content-box.razer h2 {
+    color: #22c55e;
+    border-left-color: #22c55e;
+}
+
+.content-box p {
+    margin-bottom: 14px;
+    color: #cbd5e1;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 18px;
+    margin-top: 16px;
+}
+
+.card {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #38bdf8;
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    color: #f8fafc;
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 0.92rem;
+    color: #94a3b8;
+    margin-bottom: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    background-color: #1e293b;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 13px 16px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+    font-size: 0.94rem;
+}
+
+th {
+    background-color: #0f172a;
+    color: #38bdf8;
+    font-weight: 600;
+}
+
+.source-link {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 18px;
+    background-color: #f59e0b;
+    color: #0f172a;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    transition: background 0.2s;
+}
+
+.source-link:hover {
+    background-color: #fbbf24;
+}
+
+.source-link.razer-btn {
+    background-color: #22c55e;
+    color: #052e16;
+}
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid #1e293b;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.page-btn {
+    text-decoration: none;
+    background-color: #1e293b;
+    color: #38bdf8;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    border: 1px solid #334155;
+    transition: all 0.2s;
+}
+
+.page-btn:hover {
+    background-color: #38bdf8;
+    color: #0f172a;
+}
+
+footer {
+    text-align: center;
+    padding: 24px;
+    margin-top: 40px;
+    background-color: #111827;
+    color: #64748b;
+    font-size: 0.88rem;
+    border-top: 1px solid #1e293b;
+}

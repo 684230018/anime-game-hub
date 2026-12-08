@@ -1,69 +1,80 @@
 @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
 
-/* ค่าสีเริ่มต้น (หน้า 1: HiAnime - โทนฟ้าไซเบอร์) */
+/* ค่าสีเริ่มต้น (หน้า 1: HiAnime - โทนชมพูซากุระ & ส้มคอรัล) */
 :root {
-    --primary: #38bdf8;
-    --secondary: #6366f1;
-    --accent: #f59e0b;
-    --glow: rgba(56, 189, 248, 0.42);
-    --bg-spot-1: rgba(56, 189, 248, 0.16);
-    --bg-spot-2: rgba(99, 102, 241, 0.16);
-    --bg-dark: #050811;
-    --card-glass: rgba(13, 20, 38, 0.80);
-    --card-inner: rgba(24, 34, 58, 0.68);
-    --border-subtle: rgba(148, 163, 184, 0.16);
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
-}
-
-/* หน้า 2: Black Clover (โทนทองจักรพรรดิเวทมนตร์ & แดงเพลิง) */
-body[data-page="2"] {
-    --primary: #fbbf24;
-    --secondary: #ef4444;
-    --accent: #f59e0b;
-    --glow: rgba(251, 191, 36, 0.42);
-    --bg-spot-1: rgba(251, 191, 36, 0.15);
-    --bg-spot-2: rgba(239, 68, 68, 0.15);
-}
-
-/* หน้า 3: อนิเมะจีน Donghua (โทนม่วงเทพเซียน & ชมพูซากุระ) */
-body[data-page="3"] {
-    --primary: #c084fc;
-    --secondary: #ec4899;
+    --primary: #ff4d8d;
+    --secondary: #ff7a59;
     --accent: #a855f7;
-    --glow: rgba(192, 132, 252, 0.42);
-    --bg-spot-1: rgba(192, 132, 252, 0.16);
-    --bg-spot-2: rgba(236, 72, 153, 0.15);
+    --glow: rgba(255, 77, 141, 0.28);
+    --bg-base: #fff5f8;
+    --bg-spot-1: rgba(255, 107, 157, 0.22);
+    --bg-spot-2: rgba(255, 154, 118, 0.22);
+    --bg-spot-3: rgba(192, 132, 252, 0.20);
+    --card-bg: rgba(255, 255, 255, 0.86);
+    --card-inner: rgba(255, 255, 255, 0.95);
+    --text-main: #1e1b2e;
+    --text-body: #47415c;
+    --text-muted: #78718c;
 }
 
-/* หน้า 4: Razer Gold (โทนเขียวนีออน Razer) */
+/* หน้า 2: Black Clover (โทนทองอำพัน & แดงทับทิม) */
+body[data-page="2"] {
+    --primary: #f59e0b;
+    --secondary: #ef4444;
+    --accent: #d97706;
+    --glow: rgba(245, 158, 11, 0.28);
+    --bg-base: #fffbeb;
+    --bg-spot-1: rgba(251, 191, 36, 0.25);
+    --bg-spot-2: rgba(248, 113, 113, 0.20);
+    --bg-spot-3: rgba(253, 186, 116, 0.22);
+}
+
+/* หน้า 3: อนิเมะจีน Donghua (โทนม่วงออร์คิด & ชมพูมาเจนต้า) */
+body[data-page="3"] {
+    --primary: #9333ea;
+    --secondary: #ec4899;
+    --accent: #c084fc;
+    --glow: rgba(147, 51, 234, 0.26);
+    --bg-base: #faf5ff;
+    --bg-spot-1: rgba(192, 132, 252, 0.25);
+    --bg-spot-2: rgba(244, 114, 182, 0.22);
+    --bg-spot-3: rgba(167, 139, 250, 0.20);
+}
+
+/* หน้า 4: Razer Gold (โทนเขียวมรกต & มิ้นท์คริสตัล) */
 body[data-page="4"] {
-    --primary: #4ade80;
+    --primary: #059669;
     --secondary: #10b981;
-    --accent: #22c55e;
-    --glow: rgba(74, 222, 128, 0.42);
-    --bg-spot-1: rgba(34, 197, 94, 0.17);
-    --bg-spot-2: rgba(16, 185, 129, 0.14);
+    --accent: #14b8a6;
+    --glow: rgba(16, 185, 129, 0.28);
+    --bg-base: #ecfdf5;
+    --bg-spot-1: rgba(52, 211, 153, 0.24);
+    --bg-spot-2: rgba(45, 212, 191, 0.20);
+    --bg-spot-3: rgba(167, 243, 208, 0.30);
 }
 
-/* หน้า 5: ดาบพิฆาตอสูร (โทนปราณตะวัน แดงชาด & ส้มเพลิง) */
+/* หน้า 5: ดาบพิฆาตอสูร (โทนแดงชาด & ส้มปราณตะวัน) */
 body[data-page="5"] {
-    --primary: #fb7185;
+    --primary: #e11d48;
     --secondary: #f97316;
-    --accent: #f43f5e;
-    --glow: rgba(244, 63, 94, 0.45);
-    --bg-spot-1: rgba(244, 63, 94, 0.18);
-    --bg-spot-2: rgba(249, 115, 22, 0.16);
+    --accent: #fb7185;
+    --glow: rgba(225, 29, 72, 0.28);
+    --bg-base: #fff1f2;
+    --bg-spot-1: rgba(251, 113, 133, 0.24);
+    --bg-spot-2: rgba(251, 146, 60, 0.22);
+    --bg-spot-3: rgba(253, 164, 175, 0.22);
 }
 
-/* หน้า 6: ยอดนักสืบจิ๋วโคนัน (โทนน้ำเงินรัตติกาล & เงินสืบสวน) */
+/* หน้า 6: ยอดนักสืบจิ๋วโคนัน (โทนม่วงคราม & ฟ้าแซฟไฟร์) */
 body[data-page="6"] {
-    --primary: #60a5fa;
-    --secondary: #818cf8;
-    --accent: #38bdf8;
-    --glow: rgba(96, 165, 250, 0.45);
-    --bg-spot-1: rgba(59, 130, 246, 0.18);
-    --bg-spot-2: rgba(129, 140, 248, 0.16);
+    --primary: #4f46e5;
+    --secondary: #0ea5e9;
+    --accent: #6366f1;
+    --glow: rgba(79, 70, 229, 0.26);
+    --bg-base: #f0f9ff;
+    --bg-spot-1: rgba(99, 102, 241, 0.22);
+    --bg-spot-2: rgba(56, 189, 248, 0.24);
+    --bg-spot-3: rgba(165, 180, 252, 0.22);
 }
 
 * {
@@ -73,28 +84,31 @@ body[data-page="6"] {
     font-family: 'Prompt', sans-serif;
 }
 
+/* แถบเลื่อนหน้าเว็บสีพาสเทลไล่เฉด */
 ::-webkit-scrollbar {
-    width: 9px;
+    width: 10px;
 }
 ::-webkit-scrollbar-track {
-    background: #050811;
+    background: var(--bg-base);
 }
 ::-webkit-scrollbar-thumb {
     background: linear-gradient(180deg, var(--primary), var(--secondary));
     border-radius: 10px;
+    border: 2px solid var(--bg-base);
 }
 
 body {
-    background-color: var(--bg-dark);
+    background-color: var(--bg-base);
     background-image:
-        radial-gradient(circle at 12% 8%, var(--bg-spot-1) 0%, transparent 42%),
-        radial-gradient(circle at 88% 18%, var(--bg-spot-2) 0%, transparent 44%),
-        radial-gradient(circle at 50% 95%, var(--bg-spot-1) 0%, transparent 48%);
+        radial-gradient(circle at 10% 8%, var(--bg-spot-1) 0%, transparent 45%),
+        radial-gradient(circle at 90% 15%, var(--bg-spot-2) 0%, transparent 48%),
+        radial-gradient(circle at 50% 92%, var(--bg-spot-3) 0%, transparent 50%);
     background-attachment: fixed;
     color: var(--text-main);
     line-height: 1.78;
     min-height: 100vh;
-    transition: background 0.4s ease;
+    padding-top: 14px;
+    transition: background 0.45s ease;
 }
 
 @keyframes fadeInUp {
@@ -108,42 +122,42 @@ body {
     }
 }
 
-/* แถบเมนูนำทางแบบกระจกใส (Glassmorphism Header) */
+/* แถบเมนูลอยทรงแคปซูลกระจกมุก (Floating Pill Navbar) */
 header {
-    background: rgba(7, 11, 23, 0.84);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: 1180px;
+    margin: 0 auto 24px auto;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 2px solid #ffffff;
+    border-radius: 999px;
     position: sticky;
-    top: 0;
+    top: 14px;
     z-index: 1000;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 12px 35px var(--glow), 0 4px 12px rgba(30, 27, 46, 0.05);
 }
 
 .nav-container {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 14px 20px;
+    padding: 10px 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
 }
 
 .logo {
-    font-size: 1.5rem;
+    font-size: 1.48rem;
     font-weight: 700;
-    background: linear-gradient(90deg, var(--primary), #ffffff);
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     text-decoration: none;
-    letter-spacing: 1px;
-    filter: drop-shadow(0 0 12px var(--glow));
+    letter-spacing: 0.8px;
 }
 
 .logo span {
-    background: linear-gradient(90deg, #fbbf24, #f97316);
+    background: linear-gradient(135deg, #f59e0b, #ec4899);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -152,28 +166,28 @@ nav ul {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
 }
 
 nav ul li a {
     text-decoration: none;
-    color: #cbd5e1;
-    font-size: 0.9rem;
+    color: var(--text-body);
+    font-size: 0.88rem;
     font-weight: 500;
-    padding: 8px 16px;
+    padding: 8px 15px;
     border-radius: 50px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(30, 41, 59, 0.6);
-    transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(30, 27, 46, 0.07);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     display: inline-block;
 }
 
 nav ul li a:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: #ffffff;
     border-color: var(--primary);
-    color: #ffffff;
+    color: var(--primary);
     transform: translateY(-2px);
-    box-shadow: 0 4px 16px var(--glow);
+    box-shadow: 0 6px 16px var(--glow);
 }
 
 nav ul li a.active {
@@ -181,28 +195,29 @@ nav ul li a.active {
     color: #ffffff;
     border-color: transparent;
     font-weight: 600;
-    box-shadow: 0 0 20px var(--glow);
+    box-shadow: 0 6px 18px var(--glow);
 }
 
 /* คอนเทนเนอร์หลัก */
 .container {
-    max-width: 1020px;
-    margin: 34px auto;
+    max-width: 1040px;
+    margin: 12px auto 34px auto;
     padding: 0 20px;
     animation: fadeInUp 0.55s ease-out;
 }
 
-/* ส่วนหัวบทความและรูปปก (Hero Banner) */
+/* กรอบหน้าต่างหลัก (Hero Showcase Window) */
 .hero {
-    background: linear-gradient(145deg, rgba(20, 30, 54, 0.88) 0%, rgba(10, 15, 29, 0.96) 100%);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 22px;
+    background: var(--card-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 2px solid #ffffff;
+    border-radius: 28px;
     padding: 30px;
     margin-bottom: 28px;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    box-shadow: 0 20px 50px var(--glow), 0 6px 18px rgba(30, 27, 46, 0.05);
 }
 
 .hero::before {
@@ -211,23 +226,23 @@ nav ul li a.active {
     top: 0;
     left: 0;
     right: 0;
-    height: 4px;
+    height: 6px;
     background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
 }
 
 .hero.razer-theme {
-    background: linear-gradient(145deg, rgba(6, 78, 59, 0.72) 0%, rgba(9, 13, 22, 0.96) 100%);
-    border-color: rgba(74, 222, 128, 0.42);
+    background: linear-gradient(145deg, rgba(236, 253, 245, 0.92), rgba(255, 255, 255, 0.92));
+    border-color: #ffffff;
 }
 
 .hero-img {
     width: 100%;
     max-height: 460px;
     object-fit: cover;
-    border-radius: 16px;
+    border-radius: 20px;
     margin-bottom: 24px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    border: 3px solid #ffffff;
+    box-shadow: 0 14px 34px var(--glow);
     display: block;
     transition: transform 0.45s ease, box-shadow 0.45s ease;
 }
@@ -238,43 +253,43 @@ nav ul li a.active {
 }
 
 .razer-promo-banner {
-    background: linear-gradient(120deg, #052e16 0%, #14532d 50%, #064e3b 100%);
-    border: 1px solid #4ade80;
-    border-radius: 16px;
+    background: linear-gradient(135deg, #059669 0%, #10b981 55%, #14b8a6 100%);
+    border: 2px solid #ffffff;
+    border-radius: 20px;
     padding: 36px 24px;
     margin-bottom: 24px;
     text-align: center;
-    box-shadow: 0 0 32px rgba(74, 222, 128, 0.25);
+    box-shadow: 0 14px 32px rgba(16, 185, 129, 0.3);
 }
 
 .razer-promo-banner h2 {
-    color: #4ade80;
+    color: #ffffff;
     font-size: 1.85rem;
     letter-spacing: 1.5px;
     margin-bottom: 6px;
-    text-shadow: 0 0 16px rgba(74, 222, 128, 0.5);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
 .razer-promo-banner p {
-    color: #dcfce7;
+    color: #ecfdf5;
     font-size: 1rem;
 }
 
-/* ป้ายกำกับหัวข้อ (Badge) */
+/* ป้ายกำกับหัวข้อ (Glossy Pill Badge) */
 .badge {
     display: inline-block;
     background: linear-gradient(135deg, var(--primary), var(--secondary));
     color: #ffffff;
     font-size: 0.82rem;
     font-weight: 600;
-    padding: 5px 15px;
+    padding: 6px 16px;
     border-radius: 50px;
     margin-bottom: 14px;
-    box-shadow: 0 4px 14px var(--glow);
+    box-shadow: 0 6px 16px var(--glow);
 }
 
 .badge.green {
-    background: linear-gradient(135deg, #22c55e, #15803d);
+    background: linear-gradient(135deg, #059669, #10b981);
 }
 
 .badge.orange {
@@ -283,47 +298,53 @@ nav ul li a.active {
 
 .hero h1 {
     font-size: 1.95rem;
-    color: #ffffff;
+    color: var(--text-main);
     margin-bottom: 12px;
     line-height: 1.38;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+    font-weight: 700;
 }
 
 .hero p {
-    color: #cbd5e1;
+    color: var(--text-body);
     font-size: 1.02rem;
 }
 
-/* กล่องเนื้อหา (Content Box) */
+/* กล่องเนื้อหา (Frosted Pearl Window Box) */
 .content-box {
-    background: var(--card-glass);
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--border-subtle);
-    border-radius: 20px;
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 2px solid #ffffff;
+    border-radius: 24px;
     padding: 30px;
-    margin-bottom: 24px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-    transition: border-color 0.3s ease, transform 0.3s ease;
+    margin-bottom: 26px;
+    box-shadow: 0 14px 36px rgba(30, 27, 46, 0.06), 0 4px 14px var(--glow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .content-box:hover {
-    border-color: var(--primary);
+    box-shadow: 0 18px 44px var(--glow);
 }
 
 .content-box h2 {
     font-size: 1.4rem;
-    color: #ffffff;
+    color: var(--text-main);
     margin-bottom: 16px;
-    padding-left: 14px;
-    border-left: 4px solid var(--primary);
+    padding-left: 15px;
+    border-left: 5px solid var(--primary);
+    font-weight: 700;
 }
 
 .content-box p {
     margin-bottom: 14px;
-    color: #cbd5e1;
+    color: var(--text-body);
 }
 
-/* การ์ดย่อย (Feature Cards) */
+.content-box strong {
+    color: var(--text-main);
+}
+
+/* การ์ดย่อยสไตล์ Bento (Feature Cards) */
 .card-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
@@ -333,131 +354,134 @@ nav ul li a.active {
 
 .card {
     background: var(--card-inner);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
+    border: 1px solid rgba(30, 27, 46, 0.07);
+    border-radius: 18px;
     padding: 22px;
+    box-shadow: 0 6px 18px rgba(30, 27, 46, 0.04);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
 }
 
-.card::after {
+.card::before {
     content: "";
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    height: 3px;
+    height: 4px;
     background: linear-gradient(90deg, var(--primary), var(--secondary));
-    opacity: 0;
-    transition: opacity 0.3s ease;
 }
 
 .card:hover {
     transform: translateY(-6px);
     border-color: var(--primary);
-    background: rgba(30, 41, 59, 0.92);
-    box-shadow: 0 14px 28px var(--glow);
-}
-
-.card:hover::after {
-    opacity: 1;
+    box-shadow: 0 16px 32px var(--glow);
 }
 
 .card h3 {
     font-size: 1.12rem;
     color: var(--primary);
     margin-bottom: 10px;
+    font-weight: 600;
 }
 
 .card p {
     font-size: 0.94rem;
-    color: #cbd5e1;
+    color: var(--text-body);
     margin-bottom: 0;
 }
 
-/* ตารางข้อมูล */
+/* ตารางข้อมูล (Modern Pastel Table) */
 table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 16px;
-    background: rgba(15, 23, 42, 0.85);
-    border-radius: 14px;
+    background: #ffffff;
+    border-radius: 18px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 24px rgba(30, 27, 46, 0.05);
 }
 
 th, td {
     padding: 15px 18px;
     text-align: left;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid rgba(30, 27, 46, 0.06);
     font-size: 0.95rem;
 }
 
 th {
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
-    color: var(--primary);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: #ffffff;
     font-weight: 600;
 }
 
+td {
+    color: var(--text-body);
+}
+
 tbody tr:nth-child(even) {
-    background-color: rgba(255, 255, 255, 0.02);
+    background-color: var(--bg-base);
 }
 
 tbody tr:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgba(255, 77, 141, 0.06);
 }
 
-/* ปุ่มลิงก์พร้อมแสงสะท้อน Shimmer */
+/* ปุ่มลิงก์ต้นฉบับ (Gradient Pill Button) */
 .source-link {
     display: inline-block;
     margin-top: 12px;
-    padding: 12px 24px;
+    padding: 12px 26px;
     background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
     color: #ffffff;
     font-weight: 600;
     text-decoration: none;
-    border-radius: 12px;
+    border-radius: 50px;
     font-size: 0.95rem;
-    box-shadow: 0 6px 20px var(--glow);
+    box-shadow: 0 8px 22px var(--glow);
     transition: all 0.25s ease;
-    position: relative;
-    overflow: hidden;
 }
 
 .source-link:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 26px var(--glow);
-    filter: brightness(1.1);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px var(--glow);
+    filter: brightness(1.06);
 }
 
 .source-link.razer-btn {
-    background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
-    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);
 }
 
-/* แถบปุ่มเปลี่ยนหน้า */
+/* แถบปุ่มเปลี่ยนหน้า (Floating Pagination Bar) */
 .pagination {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-top: 34px;
-    padding: 20px 24px;
-    background: var(--card-glass);
-    border: 1px solid var(--border-subtle);
-    border-radius: 18px;
+    padding: 18px 24px;
+    background: var(--card-bg);
+    border: 2px solid #ffffff;
+    border-radius: 999px;
+    box-shadow: 0 12px 32px var(--glow);
     flex-wrap: wrap;
     gap: 12px;
 }
 
+.pagination span {
+    color: var(--text-body);
+    font-weight: 500;
+}
+
 .page-btn {
     text-decoration: none;
-    background: rgba(255, 255, 255, 0.06);
+    background: #ffffff;
     color: var(--primary);
     padding: 10px 22px;
-    border-radius: 12px;
-    font-weight: 500;
-    border: 1px solid var(--primary);
+    border-radius: 50px;
+    font-weight: 600;
+    border: 1.5px solid var(--primary);
     transition: all 0.25s ease;
 }
 
@@ -466,22 +490,51 @@ tbody tr:hover {
     color: #ffffff;
     border-color: transparent;
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px var(--glow);
+    box-shadow: 0 8px 20px var(--glow);
+}
+
+/* ปรับแต่งแถบเพลงมุมขวาล่างให้เข้ากับธีมสว่างหรูหรา */
+#music-bar {
+    background: rgba(255, 255, 255, 0.94) !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 10px 30px var(--glow), 0 4px 12px rgba(30, 27, 46, 0.1) !important;
+    right: 18px !important;
+    bottom: 18px !important;
+}
+
+#music-label {
+    color: var(--text-main) !important;
+    font-weight: 600 !important;
+}
+
+#music-toggle-btn.is-off {
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+    border: 1px solid #cbd5e1 !important;
 }
 
 footer {
     text-align: center;
     padding: 28px 20px;
     margin-top: 48px;
-    background: rgba(7, 11, 23, 0.92);
-    color: #94a3b8;
-    font-size: 0.9rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px);
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.9);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+    header {
+        margin: 0 12px 20px 12px;
+        border-radius: 24px;
+    }
+    .pagination {
+        border-radius: 24px;
+        justify-content: center;
+        text-align: center;
+    }
     .hero { padding: 20px; }
     .hero h1 { font-size: 1.45rem; }
     .content-box { padding: 20px; }
-    .pagination { justify-content: center; text-align: center; }
 }

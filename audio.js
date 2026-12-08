@@ -7,8 +7,8 @@
     let musicOff = localStorage.getItem('animehub_music_off') === 'true';
     let timeSaveTimer = null;
 
-    const YOUTUBE_VIDEO_ID = 'ixUlfqLwrtU';
-    const TRACK_TITLE = 'After Dark × Sweater Weather (JJK S2)';
+    const YOUTUBE_VIDEO_ID = 'Bi7WveYKHvU';
+    const TRACK_TITLE = 'Anime Opening Music Mix (Best OP)';
 
     function getCurrentPage() {
         const path = window.location.pathname.toLowerCase();

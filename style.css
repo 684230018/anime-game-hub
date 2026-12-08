@@ -1,5 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
 
+:root {
+    --bg-dark: #060913;
+    --card-glass: rgba(15, 23, 42, 0.78);
+    --card-inner: rgba(30, 41, 59, 0.65);
+    --border-subtle: rgba(148, 163, 184, 0.16);
+    --accent-cyan: #38bdf8;
+    --accent-purple: #a855f7;
+    --accent-amber: #f59e0b;
+    --accent-green: #22c55e;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -7,23 +20,56 @@
     font-family: 'Prompt', sans-serif;
 }
 
-body {
-    background-color: #0b1120;
-    color: #e2e8f0;
-    line-height: 1.7;
+/* แถบเลื่อนหน้าเว็บ (Custom Scrollbar) */
+::-webkit-scrollbar {
+    width: 9px;
+}
+::-webkit-scrollbar-track {
+    background: #060913;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #38bdf8, #8b5cf6);
+    border-radius: 10px;
 }
 
+body {
+    background-color: var(--bg-dark);
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.10) 0%, transparent 45%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    line-height: 1.75;
+    min-height: 100vh;
+}
+
+/* แอนิเมชันตอนเปิดหน้า */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* แถบเมนูด้านบนแบบกระจกใส (Glassmorphism Navbar) */
 header {
-    background-color: #111827;
-    border-bottom: 2px solid #1e293b;
+    background: rgba(9, 13, 26, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.22);
     position: sticky;
     top: 0;
     z-index: 1000;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
 }
 
 .nav-container {
-    max-width: 1150px;
+    max-width: 1180px;
     margin: 0 auto;
     padding: 14px 20px;
     display: flex;
@@ -34,15 +80,20 @@ header {
 }
 
 .logo {
-    font-size: 1.35rem;
+    font-size: 1.45rem;
     font-weight: 700;
-    color: #38bdf8;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     text-decoration: none;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.8px;
+    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.35));
 }
 
 .logo span {
-    color: #f59e0b;
+    background: linear-gradient(90deg, #fbbf24, #f97316);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 nav ul {
@@ -55,71 +106,105 @@ nav ul {
 nav ul li a {
     text-decoration: none;
     color: #cbd5e1;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 500;
-    padding: 8px 14px;
-    border-radius: 8px;
-    transition: all 0.25s ease;
-    background-color: #1e293b;
+    padding: 8px 15px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(30, 41, 59, 0.65);
+    transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-block;
 }
 
 nav ul li a:hover {
-    background-color: #0284c7;
+    background: rgba(56, 189, 248, 0.18);
+    border-color: #38bdf8;
     color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.28);
 }
 
 nav ul li a.active {
-    background-color: #38bdf8;
-    color: #0f172a;
+    background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+    color: #ffffff;
+    border-color: transparent;
     font-weight: 600;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
 }
 
+/* คอนเทนเนอร์หลัก */
 .container {
-    max-width: 1000px;
-    margin: 30px auto;
+    max-width: 1020px;
+    margin: 32px auto;
     padding: 0 20px;
+    animation: fadeInUp 0.55s ease-out;
 }
 
+/* ส่วนหัวบทความและรูปภาพปก (Hero Banner) */
 .hero {
-    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-    border: 1px solid #334155;
-    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(22, 33, 58, 0.88) 0%, rgba(11, 17, 32, 0.94) 100%);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 20px;
     padding: 28px;
     margin-bottom: 28px;
     position: relative;
     overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #38bdf8, #a855f7, #f59e0b);
 }
 
 .hero.razer-theme {
-    background: linear-gradient(135deg, #064e3b 0%, #090d16 100%);
-    border-color: #10b981;
+    background: linear-gradient(145deg, rgba(6, 78, 59, 0.72) 0%, rgba(9, 13, 22, 0.95) 100%);
+    border-color: rgba(34, 197, 94, 0.45);
+}
+
+.hero.razer-theme::before {
+    background: linear-gradient(90deg, #22c55e, #4ade80, #10b981);
 }
 
 .hero-img {
     width: 100%;
-    max-height: 440px;
+    max-height: 450px;
     object-fit: cover;
-    border-radius: 12px;
+    border-radius: 14px;
     margin-bottom: 22px;
-    border: 1px solid #334155;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
     display: block;
+    transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+
+.hero:hover .hero-img {
+    transform: scale(1.015);
+    box-shadow: 0 16px 38px rgba(56, 189, 248, 0.25);
 }
 
 .razer-promo-banner {
-    background: linear-gradient(90deg, #052e16 0%, #14532d 50%, #065f46 100%);
+    background: linear-gradient(120deg, #052e16 0%, #14532d 50%, #064e3b 100%);
     border: 1px solid #22c55e;
-    border-radius: 12px;
-    padding: 32px 24px;
+    border-radius: 14px;
+    padding: 34px 24px;
     margin-bottom: 22px;
     text-align: center;
+    box-shadow: 0 0 28px rgba(34, 197, 94, 0.22);
 }
 
 .razer-promo-banner h2 {
     color: #4ade80;
-    font-size: 1.7rem;
-    letter-spacing: 1px;
+    font-size: 1.8rem;
+    letter-spacing: 1.5px;
     margin-bottom: 6px;
+    text-shadow: 0 0 14px rgba(74, 222, 128, 0.45);
 }
 
 .razer-promo-banner p {
@@ -127,58 +212,71 @@ nav ul li a.active {
     font-size: 0.98rem;
 }
 
+/* ป้ายกำกับ (Badges) */
 .badge {
     display: inline-block;
-    background-color: #38bdf8;
-    color: #0f172a;
+    background: linear-gradient(135deg, #38bdf8, #3b82f6);
+    color: #ffffff;
     font-size: 0.8rem;
     font-weight: 600;
-    padding: 4px 12px;
-    border-radius: 20px;
-    margin-bottom: 12px;
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
 }
 
 .badge.green {
-    background-color: #22c55e;
-    color: #052e16;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
 }
 
 .badge.orange {
-    background-color: #f59e0b;
-    color: #1c1917;
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
 }
 
 .hero h1 {
-    font-size: 1.85rem;
+    font-size: 1.9rem;
     color: #ffffff;
     margin-bottom: 12px;
-    line-height: 1.35;
+    line-height: 1.38;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
 .hero p {
-    color: #94a3b8;
-    font-size: 1rem;
+    color: #cbd5e1;
+    font-size: 1.02rem;
 }
 
+/* กล่องเนื้อหา (Content Box) */
 .content-box {
-    background-color: #111827;
-    border: 1px solid #1e293b;
-    border-radius: 14px;
+    background: var(--card-glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
     padding: 28px;
     margin-bottom: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.3s ease;
+}
+
+.content-box:hover {
+    border-color: rgba(56, 189, 248, 0.35);
 }
 
 .content-box h2 {
-    font-size: 1.35rem;
-    color: #38bdf8;
-    margin-bottom: 14px;
-    border-left: 4px solid #38bdf8;
-    padding-left: 12px;
+    font-size: 1.38rem;
+    color: #f8fafc;
+    margin-bottom: 16px;
+    padding-left: 14px;
+    border-left: 4px solid;
+    border-image: linear-gradient(180deg, #38bdf8, #a855f7) 1;
 }
 
 .content-box.razer h2 {
-    color: #22c55e;
-    border-left-color: #22c55e;
+    border-image: linear-gradient(180deg, #4ade80, #10b981) 1;
 }
 
 .content-box p {
@@ -186,115 +284,167 @@ nav ul li a.active {
     color: #cbd5e1;
 }
 
+/* การ์ดย่อยด้านใน (Feature Cards) */
 .card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
     gap: 18px;
     margin-top: 16px;
 }
 
 .card {
-    background-color: #1e293b;
-    border: 1px solid #334155;
-    border-radius: 12px;
-    padding: 20px;
-    transition: transform 0.2s ease;
-}
-
-.card:hover {
-    transform: translateY(-4px);
-    border-color: #38bdf8;
-}
-
-.card h3 {
-    font-size: 1.1rem;
-    color: #f8fafc;
-    margin-bottom: 8px;
-}
-
-.card p {
-    font-size: 0.92rem;
-    color: #94a3b8;
-    margin-bottom: 0;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 14px;
-    background-color: #1e293b;
-    border-radius: 10px;
+    background: var(--card-inner);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 14px;
+    padding: 22px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
     overflow: hidden;
 }
 
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #38bdf8;
+    background: rgba(30, 41, 59, 0.92);
+    box-shadow: 0 12px 26px rgba(56, 189, 248, 0.2);
+}
+
+.card h3 {
+    font-size: 1.12rem;
+    color: #7dd3fc;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 0.93rem;
+    color: #cbd5e1;
+    margin-bottom: 0;
+}
+
+/* ตารางข้อมูล (Styled Table) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    background: rgba(15, 23, 42, 0.85);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
 th, td {
-    padding: 13px 16px;
+    padding: 14px 18px;
     text-align: left;
-    border-bottom: 1px solid #334155;
-    font-size: 0.94rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    font-size: 0.95rem;
 }
 
 th {
-    background-color: #0f172a;
-    color: #38bdf8;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.22));
+    color: #7dd3fc;
     font-weight: 600;
+    letter-spacing: 0.3px;
 }
 
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:nth-child(even) {
+    background-color: rgba(30, 41, 59, 0.32);
+}
+
+tbody tr:hover {
+    background-color: rgba(56, 189, 248, 0.12);
+}
+
+/* ปุ่มลิงก์ต้นฉบับ (Gradient CTA Button) */
 .source-link {
     display: inline-block;
-    margin-top: 10px;
-    padding: 10px 18px;
-    background-color: #f59e0b;
-    color: #0f172a;
+    margin-top: 12px;
+    padding: 11px 22px;
+    background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+    color: #ffffff;
     font-weight: 600;
     text-decoration: none;
-    border-radius: 8px;
-    font-size: 0.92rem;
-    transition: background 0.2s;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+    transition: all 0.25s ease;
 }
 
 .source-link:hover {
-    background-color: #fbbf24;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(245, 158, 11, 0.55);
+    filter: brightness(1.08);
 }
 
 .source-link.razer-btn {
-    background-color: #22c55e;
-    color: #052e16;
+    background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(34, 197, 94, 0.35);
 }
 
+.source-link.razer-btn:hover {
+    box-shadow: 0 10px 24px rgba(34, 197, 94, 0.55);
+}
+
+/* แถบปุ่มเปลี่ยนหน้า (Pagination) */
 .pagination {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 32px;
-    padding-top: 20px;
-    border-top: 1px solid #1e293b;
+    margin-top: 34px;
+    padding: 20px 24px;
+    background: var(--card-glass);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
     flex-wrap: wrap;
     gap: 12px;
 }
 
 .page-btn {
     text-decoration: none;
-    background-color: #1e293b;
-    color: #38bdf8;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.18));
+    color: #7dd3fc;
     padding: 10px 20px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-weight: 500;
-    border: 1px solid #334155;
-    transition: all 0.2s;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    transition: all 0.25s ease;
 }
 
 .page-btn:hover {
-    background-color: #38bdf8;
-    color: #0f172a;
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    color: #ffffff;
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(56, 189, 248, 0.4);
 }
 
 footer {
     text-align: center;
-    padding: 24px;
-    margin-top: 40px;
-    background-color: #111827;
-    color: #64748b;
-    font-size: 0.88rem;
-    border-top: 1px solid #1e293b;
+    padding: 28px 20px;
+    margin-top: 48px;
+    background: rgba(9, 13, 26, 0.9);
+    color: #94a3b8;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+/* รองรับหน้าจอมือถือ */
+@media (max-width: 640px) {
+    .hero {
+        padding: 20px;
+    }
+    .hero h1 {
+        font-size: 1.45rem;
+    }
+    .content-box {
+        padding: 20px;
+    }
+    .pagination {
+        justify-content: center;
+        text-align: center;
+    }
 }
